@@ -25,6 +25,8 @@ public class EmailConfig {
             @Value("${app.mail.brevo-api-url}") String apiUrl,
             @Value("${app.mail.from-email}") String fromEmail,
             @Value("${app.mail.from-name}") String fromName) {
+                        // Remove any spaces or line breaks that sneak in when a key is copied and pasted.
+        apiKey = apiKey == null ? "" : apiKey.replaceAll("\\s+", "");
 
         if (apiKey == null || apiKey.isBlank()) {
             log.warn("BREVO_API_KEY is not set: emails will be printed to the log, not sent.");
