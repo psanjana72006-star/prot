@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#F4EFE6"/>
+  <text x="29" y="47" font-family="Arial Black, sans-serif" font-size="42" font-weight="900" fill="#FFD60A">S</text>
+  <text x="33" y="45" font-family="Arial Black, sans-serif" font-size="42" font-weight="900" fill="#FF4FA3" style="mix-blend-mode:multiply">S</text>
+  <text x="31" y="46" font-family="Arial Black, sans-serif" font-size="42" font-weight="900" fill="#6B2BFF" style="mix-blend-mode:multiply" text-anchor="start">S</text>
+</svg>

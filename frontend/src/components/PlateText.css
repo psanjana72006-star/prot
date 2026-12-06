@@ -1,0 +1,55 @@
+/* Colour-plate text. The offsets read --mx, --my (pointer) and --sv (scroll speed). */
+.plate {
+  position: relative;
+  display: inline-block;
+  isolation: isolate; /* keeps mix-blend-mode inside this element */
+}
+
+.plate__layer {
+  display: block;
+  white-space: nowrap;
+  will-change: transform;
+}
+/* pink overprints yellow (orange-red where they overlap); purple is the top plate */
+.plate__layer--pink {
+  mix-blend-mode: multiply;
+}
+
+/* Layers 2 and 3 sit exactly on top of layer 1 */
+.plate__layer--pink,
+.plate__layer--purple {
+  position: absolute;
+  inset: 0;
+}
+
+.plate__layer--yellow {
+  color: var(--yellow);
+  transform: translate(
+    calc(-5px + var(--mx) * -22px + var(--sv) * -14px),
+    calc(3px + var(--my) * -14px)
+  );
+}
+.plate__layer--pink {
+  color: var(--pink);
+  transform: translate(
+    calc(3px + var(--mx) * 12px + var(--sv) * 10px),
+    calc(-2px + var(--my) * 8px + var(--sv) * 6px)
+  );
+}
+.plate__layer--purple {
+  color: var(--purple);
+  transform: translate(calc(var(--mx) * 3px), calc(var(--my) * 2px));
+}
+
+.plate__char {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* On dark pages, multiply would disappear: use screen blending instead */
+.chapter--night .plate__layer--pink {
+  mix-blend-mode: screen;
+}
+.chapter--night .plate__layer--purple {
+  color: var(--paper);
+}

@@ -1,0 +1,44 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.loader__plates {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.loader__plate {
+  display: block;
+  height: 100%;
+  mix-blend-mode: multiply;
+}
+
+.loader__glyph {
+  position: relative;
+  font-size: clamp(8rem, 26vw, 18rem);
+  line-height: 1;
+  color: var(--paper);
+  mix-blend-mode: difference;
+}
+
+.loader__meta {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  color: var(--paper);
+  mix-blend-mode: difference;
+}
+.loader__count {
+  font-size: 1.1rem;
+}

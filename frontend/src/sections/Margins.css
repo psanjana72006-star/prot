@@ -1,0 +1,75 @@
+.margins {
+  background: var(--paper-2);
+}
+
+.timeline-wrap {
+  position: relative;
+  margin: 0 auto;
+  max-width: 1000px;
+}
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 clamp(4.5rem, 12vw, 9rem);
+}
+
+/* The red margin line */
+.timeline__line {
+  position: absolute;
+  left: clamp(2.2rem, 6vw, 4.5rem);
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--margin-red);
+  transform-origin: top;
+}
+
+.timeline__item {
+  position: relative;
+  padding: 0 0 clamp(3rem, 7vw, 5rem);
+}
+
+.timeline__stamp {
+  position: absolute;
+  left: calc(-1 * clamp(4.5rem, 12vw, 9rem) + clamp(2.2rem, 6vw, 4.5rem) - 2.1rem);
+  top: -0.3rem;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 2.5px solid var(--margin-red);
+  border-radius: 50%;
+  background: var(--paper-2);
+  color: var(--margin-red);
+  font-weight: 500;
+  font-size: 0.85rem;
+  transform: rotate(var(--rot));
+}
+
+.timeline__title {
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.timeline__place {
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+.timeline__detail {
+  margin-top: 0.4rem;
+  font-size: 1.35rem;
+  color: var(--ink-soft);
+}
+
+/* The future entry is dashed and faded: "not written yet" */
+.timeline__item--future .timeline__stamp {
+  border-style: dashed;
+  color: var(--purple);
+  border-color: var(--purple);
+}
+.timeline__item--future .timeline__title {
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--ink);
+}

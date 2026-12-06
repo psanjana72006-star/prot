@@ -1,0 +1,111 @@
+.field {
+  background: var(--orange);
+}
+.field .chapter-head__intro {
+  color: var(--ink);
+}
+.field .chapter-head__kn {
+  color: var(--ink);
+}
+
+.log {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+  padding-top: 2rem;
+}
+
+.log__folder {
+  position: absolute;
+  inset: 4rem -1.5rem -1.5rem -1.5rem;
+  background: #e8c27a;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px 24px 8px 8px;
+  transform: rotate(1.5deg);
+}
+
+.log__sheet {
+  position: relative;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  background:
+    repeating-linear-gradient(transparent 0 2.1rem, rgba(20, 18, 24, 0.08) 2.1rem calc(2.1rem + 1px)),
+    #fffdf8;
+  border: 2.5px solid var(--ink);
+  border-radius: 4px;
+  transform: rotate(-1deg);
+}
+
+.log__clip {
+  position: absolute;
+  top: -2.2rem;
+  left: 2.5rem;
+  width: 28px;
+}
+
+.log__stamp {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: 0.7rem 1rem;
+  border: 3px double var(--margin-red);
+  border-radius: 8px;
+  color: var(--margin-red);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  transform: rotate(8deg);
+  mix-blend-mode: multiply;
+}
+
+.log__kicker {
+  color: var(--ink-soft);
+}
+.log__company {
+  margin-top: 0.5rem;
+  max-width: 14ch;
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+.log__project {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.log__project .label {
+  margin-right: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  background: var(--yellow);
+}
+
+.log__notes {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.log__note {
+  position: relative;
+  padding-left: 1.6rem;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+.log__note::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--orange);
+}
+
+@media (max-width: 640px) {
+  .log__stamp {
+    position: static;
+    width: max-content;
+    margin-bottom: 1rem;
+    grid-auto-flow: column;
+    gap: 0.5rem;
+  }
+}

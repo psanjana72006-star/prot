@@ -1,0 +1,115 @@
+.toolkit__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+/* The desk: a cutting-mat grid */
+.desk {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  min-height: 440px;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(rgba(20, 18, 24, 0.07) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(20, 18, 24, 0.07) 1px, transparent 1px) 0 0 / 28px 28px,
+    #2f6b4f;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.15);
+  align-content: center;
+}
+
+.sticker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.9rem 1rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: left;
+  transform: rotate(var(--rot));
+  box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.35);
+  touch-action: pan-y; /* allow page scroll on touch even though it's draggable on desktop */
+  transition: box-shadow 0.2s;
+}
+.sticker:nth-child(3n) {
+  border-radius: 999px;
+}
+.sticker:nth-child(5n) {
+  border-radius: 50% 40% 45% 55% / 55% 45% 55% 45%;
+}
+.sticker.is-active {
+  box-shadow: 0 0 0 4px var(--paper), 6px 8px 0 rgba(0, 0, 0, 0.4);
+}
+
+.sticker__group {
+  opacity: 0.7;
+  font-size: 0.65rem;
+}
+.sticker__name {
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.sticker--dark {
+  color: var(--paper);
+}
+.sticker--wide {
+  grid-column: span 2;
+}
+
+/* The "used in" card */
+.toolkit__card {
+  position: sticky;
+  top: 6rem;
+  padding: 1.75rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: #fffdf8;
+  box-shadow: 8px 8px 0 var(--purple);
+}
+.toolkit__card-title {
+  margin-top: 0.4rem;
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.toolkit__card-text {
+  margin-top: 0.8rem;
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+.toolkit__groups {
+  margin: 1.5rem 0 0;
+  padding: 1rem 0 0;
+  list-style: none;
+  border-top: 1px dashed var(--rule);
+  display: grid;
+  gap: 0.35rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .toolkit__layout {
+    grid-template-columns: 1fr;
+  }
+  .desk {
+    grid-template-columns: repeat(2, 1fr);
+    min-height: 0;
+  }
+  .sticker {
+    grid-column: auto !important;
+  }
+  .toolkit__card {
+    position: static;
+  }
+}

@@ -1,0 +1,18 @@
+.page-turn {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  visibility: hidden;
+  pointer-events: none;
+}
+.page-turn__plate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: translateX(-101%);
+}
+.page-turn__word {
+  color: var(--paper);
+  font-size: clamp(3rem, 10vw, 8rem);
+}

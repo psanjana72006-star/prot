@@ -1,0 +1,200 @@
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 6rem;
+  padding-bottom: 5rem;
+  overflow: hidden;
+}
+
+/* Huge outlined Kannada name behind everything */
+.hero__kn {
+  position: absolute;
+  right: -2vw;
+  top: 8vh;
+  font-size: clamp(8rem, 30vw, 26rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--purple);
+  opacity: 0.35;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.hero__topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dashed var(--rule);
+  position: relative;
+}
+
+.hero__name {
+  position: relative;
+  font-size: var(--fs-mega);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.82;
+  margin-left: -0.04em;
+  /* letters animate up from below: clip them */
+  overflow: hidden;
+  padding: 0.04em 0.06em 0.08em;
+}
+
+.hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  align-items: start;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.hero__role {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.hero__role-tag {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.hero__intro {
+  font-size: var(--fs-lead);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.hero__intro mark {
+  background: linear-gradient(transparent 55%, var(--yellow) 55%);
+  color: inherit;
+  padding: 0 0.1em;
+}
+
+.hero__margin {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+
+.hero__cta {
+  grid-column: 2;
+}
+
+.hero__scroll {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+.hero__scroll-line {
+  position: relative;
+  width: 2px;
+  height: 46px;
+  background: var(--rule);
+  overflow: hidden;
+}
+.hero__scroll-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  animation: scrollLine 1.8s var(--ease-out) infinite;
+}
+@keyframes scrollLine {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* Floating objects */
+.hero__floats {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero__float {
+  position: absolute;
+}
+.hero__float--rupee {
+  width: clamp(56px, 7vw, 96px);
+  top: 18%;
+  left: 58%;
+}
+.hero__float--wifi {
+  width: clamp(54px, 6vw, 84px);
+  top: 26%;
+  right: 9%;
+}
+.hero__float--clip {
+  width: 26px;
+  top: 7%;
+  left: 22%;
+  transform: rotate(-20deg);
+}
+.hero__float--note {
+  width: clamp(40px, 4.5vw, 64px);
+  bottom: 18%;
+  right: 16%;
+}
+.hero__float--star {
+  width: clamp(38px, 4vw, 58px);
+  bottom: 30%;
+  left: 3%;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    justify-content: flex-start;
+    padding-top: 7rem;
+  }
+  .hero__kn {
+    top: auto;
+    bottom: 6vh;
+    right: -6vw;
+    font-size: 42vw;
+    opacity: 0.22;
+  }
+  .hero__coords {
+    display: none;
+  }
+  .hero__scroll {
+    bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .hero__cta {
+    grid-column: 1;
+  }
+  .hero__float--clip,
+  .hero__float--star {
+    display: none;
+  }
+  .hero__float--rupee {
+    top: auto;
+    bottom: 31%;
+    left: auto;
+    right: 8%;
+  }
+  .hero__float--wifi {
+    top: auto;
+    bottom: 12%;
+    right: 8%;
+  }
+}

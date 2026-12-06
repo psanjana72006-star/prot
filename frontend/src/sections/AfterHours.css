@@ -1,0 +1,170 @@
+.hours {
+  overflow: hidden;
+}
+
+.hours__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: start;
+}
+.hours__card:nth-child(2) {
+  margin-top: 5rem;
+}
+
+.hours__card {
+  padding: 1.5rem;
+  border: 1.5px solid rgba(244, 239, 230, 0.22);
+  border-radius: var(--radius);
+  background: var(--ink-2);
+}
+
+.hours__title {
+  margin-top: 1.25rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.hours__note {
+  font-size: 1.25rem;
+  color: rgba(244, 239, 230, 0.7);
+}
+
+/* Cassette */
+.cassette {
+  padding: 1rem;
+  border-radius: 10px;
+  background: var(--pink);
+  color: var(--ink);
+  border: 2.5px solid var(--paper);
+}
+.cassette__label {
+  padding: 0.35rem 0.6rem;
+  background: var(--paper);
+  border-radius: 4px;
+}
+.cassette__window {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 0.9rem;
+  padding: 0.9rem;
+  border-radius: 40px;
+  background: var(--ink);
+}
+.cassette__reel {
+  position: relative;
+  z-index: 1;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 0deg, var(--paper) 0 10%, transparent 10% 33%, var(--paper) 33% 43%, transparent 43% 66%, var(--paper) 66% 76%, transparent 76%),
+    var(--ink-2);
+  border: 4px solid var(--paper);
+}
+.cassette__tape {
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  background: #5a3b2b;
+}
+
+/* Journal */
+.journal__page {
+  padding: 1.25rem;
+  min-height: 150px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(transparent 0 1.9rem, rgba(107, 43, 255, 0.25) 1.9rem calc(1.9rem + 1px)), var(--paper);
+  color: var(--ink);
+}
+.journal__line {
+  margin-top: 0.5rem;
+  font-size: 1.6rem;
+  line-height: 1.9rem;
+}
+
+/* Bookshelf */
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 170px;
+  padding: 0 0.75rem;
+  border-bottom: 8px solid #8a5a3c;
+}
+.shelf__book {
+  --colors: var(--yellow), var(--lime), var(--pink), var(--orange), var(--purple), var(--paper);
+  flex: 1;
+  height: var(--h);
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--paper);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  color: var(--ink);
+  transition: transform 0.4s var(--ease-out);
+}
+.shelf__book:nth-child(6n + 1) { background: var(--yellow); }
+.shelf__book:nth-child(6n + 2) { background: var(--lime); }
+.shelf__book:nth-child(6n + 3) { background: var(--pink); }
+.shelf__book:nth-child(6n + 4) { background: var(--orange); }
+.shelf__book:nth-child(6n + 5) { background: var(--purple); color: var(--paper); }
+.shelf__book:nth-child(6n + 6) { background: var(--paper); }
+.shelf__book:hover {
+  transform: translateY(-22px) rotate(-4deg);
+}
+.shelf__spine {
+  writing-mode: vertical-rl;
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Film strip */
+.film {
+  margin: clamp(4rem, 10vw, 7rem) calc(-1 * var(--gutter)) 0;
+  padding: 18px 0;
+  background:
+    radial-gradient(circle at 50% 50%, var(--ink) 4px, transparent 5px) 0 4px / 26px 14px repeat-x,
+    radial-gradient(circle at 50% 50%, var(--ink) 4px, transparent 5px) 0 calc(100% - 4px) / 26px 14px repeat-x,
+    #050407;
+  transform: rotate(-2deg);
+  overflow: hidden;
+}
+.film__track {
+  display: flex;
+  width: max-content;
+  gap: 10px;
+}
+.film__frame {
+  display: grid;
+  place-items: end start;
+  width: 220px;
+  height: 140px;
+  padding: 0.75rem;
+  border-radius: 4px;
+  color: var(--ink);
+}
+.film__frame:nth-child(4n + 1) { background: var(--yellow); }
+.film__frame:nth-child(4n + 2) { background: var(--purple); color: var(--paper); }
+.film__frame:nth-child(4n + 3) { background: var(--lime); }
+.film__frame:nth-child(4n + 4) { background: var(--pink); }
+
+.film__caption {
+  margin-top: 2rem;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .hours__grid {
+    grid-template-columns: 1fr;
+  }
+  .hours__card:nth-child(2) {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,41 @@
+# Render Blueprint: creates both services from this one file.
+# In Render: New > Blueprint > pick this GitHub repo. Render asks for every value marked sync: false.
+services:
+  # ---- Java Spring Boot API ----
+  - type: web
+    name: sanjana-portfolio-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_URL             # from TiDB Cloud "Connect" (JDBC), see README
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: BREVO_API_KEY      # from Brevo > SMTP & API > API keys
+        sync: false
+      - key: MAIL_FROM          # sender address verified in Brevo, e.g. scpsanjana@gmail.com
+        sync: false
+      - key: MAIL_TO            # where messages are delivered (you)
+        value: scpsanjana@gmail.com
+      - key: MAIL_SEND_CONFIRMATION
+        value: "true"
+      - key: APP_ALLOWED_ORIGINS  # your frontend's address, e.g. https://sanjana-portfolio.onrender.com
+        sync: false
+
+  # ---- React frontend (static files, always on, free) ----
+  - type: web
+    name: sanjana-portfolio
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_BASE_URL  # your API's address, e.g. https://sanjana-portfolio-api.onrender.com
+        sync: false

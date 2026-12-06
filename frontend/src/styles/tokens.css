@@ -1,0 +1,47 @@
+/* =========================================================
+   Design tokens: the "Open Notebook" visual system.
+   Change a colour or font here and it updates everywhere.
+   ========================================================= */
+:root {
+  /* Paper and ink */
+  --paper: #f4efe6;
+  --paper-2: #ebe4d7;
+  --ink: #141218;
+  --ink-2: #2a2630;
+  --ink-soft: #5b5562;
+  --rule: rgba(20, 18, 24, 0.14);
+
+  /* Riso inks: use for blocks, stickers, highlights; never small text on paper */
+  --orange: #ff5b1f;
+  --purple: #6b2bff;
+  --lime: #b8f23a;
+  --yellow: #ffd60a;
+  --pink: #ff4fa3;
+  --margin-red: #e84a3c;
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-kannada: 'Baloo Tamma 2', 'Noto Sans Kannada', sans-serif;
+
+  /* Fluid sizes: clamp(min, preferred, max) */
+  --fs-mega: clamp(4.5rem, 17vw, 15rem);
+  --fs-h1: clamp(3rem, 9vw, 7.5rem);
+  --fs-h2: clamp(2.2rem, 5.5vw, 4.5rem);
+  --fs-h3: clamp(1.4rem, 2.4vw, 2rem);
+  --fs-body: clamp(1rem, 1.15vw, 1.15rem);
+  --fs-lead: clamp(1.25rem, 2.2vw, 1.9rem);
+  --fs-label: 0.75rem;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --margin-col: clamp(0px, 14vw, 220px);
+  --radius: 14px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Live values written by useMisregistration (pointer + scroll speed) */
+  --mx: 0;
+  --my: 0;
+  --sv: 0;
+}

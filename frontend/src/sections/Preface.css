@@ -1,0 +1,103 @@
+.preface {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--margin-col);
+  column-gap: clamp(1rem, 4vw, 4rem);
+}
+.preface .chapter-head {
+  grid-column: 1 / -1;
+}
+
+/* The journal page: ruled lines + a red margin line */
+.preface__page {
+  position: relative;
+  max-width: 900px;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem) clamp(2rem, 5vw, 4rem) clamp(3rem, 8vw, 6rem);
+  background:
+    linear-gradient(90deg, transparent calc(clamp(2rem, 6vw, 4.5rem)), var(--margin-red) calc(clamp(2rem, 6vw, 4.5rem)) calc(clamp(2rem, 6vw, 4.5rem) + 2px), transparent 0),
+    repeating-linear-gradient(transparent 0 2.35rem, rgba(107, 43, 255, 0.14) 2.35rem calc(2.35rem + 1px)),
+    #fbf8f2;
+  border-radius: 4px;
+  box-shadow: 0 1px 0 var(--rule), 12px 14px 0 rgba(20, 18, 24, 0.06);
+  transform: rotate(-0.6deg);
+}
+
+.preface__tape {
+  position: absolute;
+  top: -16px;
+  left: 42%;
+  width: 120px;
+  transform: rotate(-4deg);
+}
+
+.preface__greeting {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  margin-bottom: 1rem;
+}
+
+.preface__p {
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.1rem;
+}
+
+.highlight {
+  color: inherit;
+  background-image: linear-gradient(var(--yellow), var(--yellow));
+  background-repeat: no-repeat;
+  background-position: 0 85%;
+  background-size: 100% 100%;
+  padding: 0 0.12em;
+  border-radius: 3px;
+}
+.highlight:nth-of-type(2n) {
+  background-image: linear-gradient(var(--lime), var(--lime));
+}
+.highlight:nth-of-type(3n) {
+  background-image: linear-gradient(rgba(255, 79, 163, 0.55), rgba(255, 79, 163, 0.55));
+}
+
+.preface__sign {
+  font-size: 2rem;
+  text-align: right;
+  margin-top: 1.5rem;
+}
+
+.preface__pen {
+  position: absolute;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.preface__pen--circle {
+  width: 220px;
+  top: 7.2rem;
+  left: 2.8rem;
+  stroke: var(--purple);
+  opacity: 0.8;
+}
+.preface__pen--arrow {
+  width: 130px;
+  right: -60px;
+  bottom: 40%;
+  stroke: var(--orange);
+}
+
+.preface__margin {
+  align-self: end;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: var(--ink-soft);
+  transform: rotate(-3deg);
+}
+
+@media (max-width: 900px) {
+  .preface {
+    grid-template-columns: 1fr;
+  }
+  .preface__margin,
+  .preface__pen--arrow {
+    display: none;
+  }
+}

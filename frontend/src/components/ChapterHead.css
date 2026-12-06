@@ -1,0 +1,52 @@
+.chapter-head {
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  max-width: 1200px;
+}
+
+.chapter-head__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dashed var(--rule);
+}
+.chapter--night .chapter-head__meta {
+  border-color: rgba(244, 239, 230, 0.2);
+}
+
+.chapter-head__kn {
+  margin-left: auto;
+  font-size: 1.4rem;
+  color: var(--purple);
+}
+.chapter--night .chapter-head__kn {
+  color: var(--lime);
+}
+
+.chapter-head__title .plate__layer {
+  white-space: normal;
+}
+
+.chapter-head__intro {
+  margin-top: 1.25rem;
+  max-width: 34ch;
+  font-size: var(--fs-lead);
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+.chapter--night .chapter-head__intro {
+  color: rgba(244, 239, 230, 0.72);
+}
+
+@media (max-width: 640px) {
+  .chapter-head {
+    margin-bottom: 2.25rem;
+  }
+  .chapter-head__kn {
+    font-size: 1.1rem;
+  }
+  .chapter-head__intro {
+    font-size: 1.3rem;
+  }
+}

@@ -1,0 +1,32 @@
+.eggs {
+  position: fixed;
+  inset: 0;
+  z-index: 9300;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.eggs__blot {
+  position: absolute;
+  width: 110px;
+  height: 100px;
+  margin: -50px 0 0 -55px;
+  mix-blend-mode: multiply;
+}
+
+.eggs__bit {
+  position: absolute;
+  width: 12px;
+  height: 18px;
+  mix-blend-mode: multiply;
+}
+
+.eggs__doodle {
+  position: absolute;
+  width: 140px;
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  mix-blend-mode: multiply;
+}

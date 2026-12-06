@@ -1,0 +1,297 @@
+.cases {
+  padding-left: 0;
+  padding-right: 0;
+  overflow: hidden;
+}
+.cases .chapter-head {
+  padding: 0 var(--gutter);
+}
+
+.cases__pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+}
+
+.cases__hud {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 var(--gutter) 1.5rem;
+}
+.cases__bar-wrap {
+  flex: 1;
+  height: 3px;
+  background: var(--rule);
+}
+.cases__bar {
+  display: block;
+  height: 100%;
+  background: var(--purple);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.cases__track {
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 1rem var(--gutter) 2rem;
+  list-style: none;
+  width: max-content;
+}
+
+/* ---------- a project card ("case file") ---------- */
+.case {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(78vw, 560px);
+  display: flex;
+  flex-direction: column;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px 18px 18px 18px;
+  background: #fffdf8;
+  box-shadow: 10px 10px 0 var(--ink);
+  overflow: hidden;
+}
+.case:nth-child(5n + 1) { --accent: var(--yellow); }
+.case:nth-child(5n + 2) { --accent: var(--lime); }
+.case:nth-child(5n + 3) { --accent: var(--pink); }
+.case:nth-child(5n + 4) { --accent: var(--orange); }
+.case:nth-child(5n + 5) { --accent: var(--purple); }
+
+.case__tab {
+  padding: 0.55rem 1rem;
+  background: var(--accent);
+  border-bottom: 2.5px solid var(--ink);
+}
+.case:nth-child(5n + 5) .case__tab {
+  color: var(--paper);
+}
+
+.case__visual {
+  height: clamp(200px, 30vh, 280px);
+  border-bottom: 2.5px solid var(--ink);
+  overflow: hidden;
+  background: var(--paper-2);
+}
+
+.case__body {
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+.case__title {
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.case__blurb {
+  margin-top: 0.6rem;
+  color: var(--ink-soft);
+}
+.case__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.case__tags li {
+  padding: 0.3rem 0.7rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+}
+.case__link {
+  display: inline-block;
+  margin-top: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.case--next {
+  justify-content: center;
+  align-items: flex-start;
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+}
+.case--next .case__tab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
+  border-bottom-style: dashed;
+}
+.case__next {
+  padding: 0 1.5rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+}
+.case--next .case__link {
+  margin: 1rem 1.5rem 0;
+}
+
+.cases__swipe {
+  display: none;
+  padding: 0 var(--gutter) 0.5rem;
+  color: var(--ink-soft);
+}
+
+/* Phones / reduced motion: native horizontal swipe instead of pinning */
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  .cases__swipe {
+    display: block;
+  }
+  .case {
+    width: min(84vw, 520px);
+  }
+  .cases__pin {
+    min-height: 0;
+  }
+  .cases__hud {
+    display: none;
+  }
+  .cases__track {
+    width: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .case {
+    scroll-snap-align: center;
+  }
+}
+
+/* ======== Illustrations (CaseVisuals.jsx) ======== */
+.viz {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* Scanner */
+.viz--scanner {
+  --sx: 50%;
+  --sy: 50%;
+  background: #e9dccb;
+}
+.viz__note,
+.viz__uv {
+  position: absolute;
+  width: 82%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+}
+.viz__uv {
+  -webkit-mask-image: radial-gradient(circle 80px at var(--sx) var(--sy), #000 98%, transparent 100%);
+  mask-image: radial-gradient(circle 80px at var(--sx) var(--sy), #000 98%, transparent 100%);
+  -webkit-mask-size: 100% 100%;
+}
+.viz__scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--lime);
+  box-shadow: 0 0 12px var(--lime);
+  animation: scan 2.8s ease-in-out infinite alternate;
+}
+@keyframes scan {
+  from { top: 12%; }
+  to { top: 88%; }
+}
+
+/* Pulse */
+.viz--pulse {
+  background: var(--lime);
+}
+.viz--pulse svg {
+  width: 86%;
+}
+.viz__pulse-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-dasharray: 520;
+  animation: pulse 2.6s linear infinite;
+}
+@keyframes pulse {
+  from { stroke-dashoffset: 520; }
+  to { stroke-dashoffset: -520; }
+}
+
+/* Checklist */
+.viz--checklist {
+  align-content: center;
+  justify-items: start;
+  gap: 0.8rem;
+  padding: 0 18%;
+  background: #fff7d6;
+}
+.viz__task {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.5rem;
+}
+.viz__box {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid var(--ink);
+  border-radius: 4px;
+  position: relative;
+}
+.viz__box::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 0;
+  width: 7px;
+  height: 13px;
+  border: solid var(--purple);
+  border-width: 0 3.5px 3.5px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.3s var(--ease-out) var(--d);
+}
+.case:hover .viz__box::after,
+.case:focus-within .viz__box::after {
+  transform: rotate(45deg) scale(1);
+}
+
+/* Folder */
+.viz--folder {
+  background: #f1e3ff;
+}
+.viz__paper,
+.viz__folder-front {
+  position: absolute;
+  width: 54%;
+  height: 58%;
+  left: 23%;
+  bottom: 12%;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  transition: transform 0.6s var(--ease-out);
+}
+.viz__paper {
+  background: #fffdf8;
+}
+.viz__paper--1 { transform: translateY(-8%) rotate(-4deg); }
+.viz__paper--2 { transform: translateY(-4%) rotate(3deg); }
+.viz__folder-front {
+  background: var(--orange);
+  display: grid;
+  place-items: center;
+}
+.case:hover .viz__paper--1 { transform: translateY(-48%) rotate(-10deg); }
+.case:hover .viz__paper--2 { transform: translateY(-30%) rotate(8deg); }
