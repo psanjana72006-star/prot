@@ -69,6 +69,7 @@ public class ContactNotifier {
                             m.getMessage(), name)
             ));
             ownerNotified = true;
+                        log.info("Emailed contact message id={} to owner", m.getId());
         } catch (RuntimeException e) {
             // The message is already safe in the database, so we log and carry on.
             log.error("Could not email contact message id={} to owner: {}", m.getId(), e.getMessage());
